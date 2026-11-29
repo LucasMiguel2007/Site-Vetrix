@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="40 40 610 150" role="img" aria-label="Vetrix">
+<line x1="112.38" y1="158.75" x2="62.38" y2="66.25" stroke="#0E0C24" stroke-width="23.75"/>
+<line x1="112.38" y1="158.75" x2="157.99" y2="77.66" stroke="#0E0C24" stroke-width="23.75"/>
+<polygon points="172.08,52.60 178.07,90.39 136.68,67.11" fill="#0E0C24"/>
+<circle cx="112.38" cy="158.75" r="18.75" fill="#C9F24A"/>
+<polygon points="224.00,74.00 244.70,74.00 261.80,131.60 278.90,74.00 299.60,74.00 272.60,164.00 251.00,164.00" fill="#0E0C24"/>
+<rect x="312.20" y="74.00" width="18.00" height="90.00" fill="#0E0C24"/>
+<rect x="312.20" y="74.00" width="55.80" height="18.00" fill="#0E0C24"/>
+<rect x="312.20" y="110.00" width="48.60" height="18.00" fill="#0E0C24"/>
+<rect x="312.20" y="146.00" width="55.80" height="18.00" fill="#0E0C24"/>
+<rect x="380.60" y="74.00" width="61.20" height="18.00" fill="#0E0C24"/>
+<rect x="402.20" y="74.00" width="18.00" height="90.00" fill="#0E0C24"/>
+<rect x="454.40" y="74.00" width="18.00" height="90.00" fill="#0E0C24"/>
+<path fill-rule="evenodd" fill="#0E0C24" d="M454.40 74.00 H490.40 A27.00 27.00 0 0 1 490.40 128.00 H454.40 Z M472.40 92.00 H490.40 A9.00 9.00 0 0 1 490.40 110.00 H472.40 Z"/>
+<polygon points="479.60,119.00 499.40,119.00 519.20,164.00 499.40,164.00" fill="#0E0C24"/>
+<rect x="531.80" y="97.40" width="18.00" height="66.60" fill="#0E0C24"/>
+<rect x="531.80" y="74.00" width="18.00" height="18.00" fill="#C9F24A"/>
+<polygon points="562.40,74.00 584.00,74.00 634.40,164.00 612.80,164.00" fill="#0E0C24"/>
+<polygon points="612.80,74.00 634.40,74.00 584.00,164.00 562.40,164.00" fill="#0E0C24"/>
+</svg>
