@@ -68,28 +68,41 @@ document.documentElement.classList.remove("no-js");
   const toggle = document.getElementById("navToggle");
   const nav = document.getElementById("nav");
 
-  const onScroll = () => {
-    header.classList.toggle("is-scrolled", window.scrollY > 40);
-    const pastHero = hero.getBoundingClientRect().bottom < 0;
-    const r = offer.getBoundingClientRect();
-    const onOffer = r.top < window.innerHeight && r.bottom > 0;
-    sticky.classList.toggle("is-visible", pastHero && !onOffer);
-  };
-  window.addEventListener("scroll", onScroll, { passive: true });
-  onScroll();
+  // Sombra do cabeçalho: um único cálculo por quadro, sem travar a rolagem
+  let ticking = false;
+  window.addEventListener("scroll", () => {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(() => {
+      header.classList.toggle("is-scrolled", window.scrollY > 40);
+      ticking = false;
+    });
+  }, { passive: true });
 
-  toggle.addEventListener("click", () => {
-    const open = toggle.getAttribute("aria-expanded") === "true";
-    toggle.setAttribute("aria-expanded", String(!open));
-    toggle.setAttribute("aria-label", open ? "Abrir menu" : "Fechar menu");
-    nav.classList.toggle("is-open", !open);
+  // CTA fixo do celular: aparece depois do topo e some na seção de oferta
+  if ("IntersectionObserver" in window) {
+    let heroVisible = true, offerVisible = false;
+    const update = () => sticky.classList.toggle("is-visible", !heroVisible && !offerVisible);
+    new IntersectionObserver(([e]) => { heroVisible = e.isIntersecting; update(); }).observe(hero);
+    new IntersectionObserver(([e]) => { offerVisible = e.isIntersecting; update(); }).observe(offer);
+  }
+
+  // Menu do celular
+  const setMenu = (open) => {
+    toggle.setAttribute("aria-expanded", String(open));
+    toggle.setAttribute("aria-label", open ? "Fechar menu" : "Abrir menu");
+    nav.classList.toggle("is-open", open);
+  };
+  toggle.addEventListener("click", (e) => {
+    e.stopPropagation();
+    setMenu(toggle.getAttribute("aria-expanded") !== "true");
   });
-  nav.querySelectorAll("a").forEach((a) =>
-    a.addEventListener("click", () => {
-      toggle.setAttribute("aria-expanded", "false");
-      nav.classList.remove("is-open");
-    })
-  );
+  nav.querySelectorAll("a").forEach((a) => a.addEventListener("click", () => setMenu(false)));
+  document.addEventListener("click", (e) => {
+    if (nav.classList.contains("is-open") && !header.contains(e.target)) setMenu(false);
+  });
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape") setMenu(false); });
+  window.matchMedia("(min-width: 821px)").addEventListener("change", (m) => { if (m.matches) setMenu(false); });
 })();
 
 /* ---------- 4. Animação de entrada ao rolar ---------- */
@@ -105,6 +118,10 @@ document.documentElement.classList.remove("no-js");
     });
   }, { threshold: 0.14, rootMargin: "0px 0px -40px 0px" });
   els.forEach((e) => io.observe(e));
+  // Segurança: se algo não animar (navegador antigo, aba em segundo plano), mostra tudo
+  window.addEventListener("load", () => setTimeout(() => {
+    els.forEach((e) => { const r = e.getBoundingClientRect(); if (r.top < window.innerHeight) e.classList.add("is-in"); });
+  }, 1200));
 })();
 
 /* ---------- 5. Efeito de digitação no card do hero ---------- */
